@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced Secure Gender-responsive Support Portal (Review 1 Focus)</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f0f8ff; /* Calmer, supportive background */
+        padding-top: 65px; 
+    }
+    header {
+        background: #4682b4; /* Steel Blue for a strong, calm feel */
+        padding: 15px;
+        text-align: center;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: auto;
+        margin-top: 25px;
+    }
+    .role-box {
+        background: white;
+        padding: 25px;
+        margin: 18px 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+    .role-title {
+        font-size: 26px;
+        font-weight: bold;
+        color: #4682b4;
+        margin-bottom: 10px;
+        border-bottom: 3px solid #e0eaf0;
+        padding-bottom: 8px;
+    }
+    button {
+        background: #4682b4;
+        color: white;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 12px;
+        transition: background 0.3s, transform 0.1s;
+    }
+    button:hover {
+        background: #3a6a93;
+        transform: translateY(-1px);
+    }
+    .panel {
+        display: none;
+        padding: 20px;
+        background: #f0faff;
+        border-left: 5px solid #4682b4;
+        margin-top: 20px;
+        border-radius: 6px;
+    }
+    /* Quick Exit Button (Crucial Security Feature) */
+    #quickExit {
+        position: fixed;
+        top: 15px;
+        right: 20px;
+        background: #ff6347; /* Tomato Red */
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: 2px solid #cc4e3a;
+        z-index: 101; 
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(255, 99, 71, 0.8);
+    }
+    #quickExit:hover {
+        background: #cc4e3a;
+    }
+    /* Checkbox Styling */
+    .task-list li {
+        margin: 10px 0;
+        list-style: none;
+    }
+    .task-list input[type="checkbox"] {
+        transform: scale(1.2);
+        margin-right: 10px;
+    }
+    .task-list input[type="checkbox"]:checked + label {
+        text-decoration: line-through;
+        color: #888;
+    }
+    .security-log {
+        background: #333;
+        color: #00ff44;
+        padding: 15px;
+        border-radius: 4px;
+        font-family: monospace;
+        white-space: pre-wrap;
+        margin-top: 15px;
+    }
+</style>
+
+<script>
+    function togglePanel(id) {
+        var p = document.getElementById(id);
+        p.style.display = (p.style.display === "block") ? "none" : "block";
+    }
+
+    function quickExit() {
+        // Step 1: Replace current history entry with a neutral site
+        history.replaceState(null, '', 'https://www.google.com/search?q=weather+forecast');
+        // Step 2: Immediately redirect to a neutral site
+        window.location.replace("https://www.google.com/search?q=weather+forecast");
+    }
+
+    // Mock function for login
+    function attemptLogin() {
+        var username = document.getElementById('victimUsername').value;
+        if (username) {
+            document.getElementById('loginMessage').innerHTML = '✅ **Mock Login Successful!** Welcome to your secure dashboard.';
+            // Simulate clearing the form fields after successful login
+            document.getElementById('victimUsername').value = '';
+            document.getElementById('victimPassword').value = '';
+        } else {
+            document.getElementById('loginMessage').innerHTML = '❌ Please enter a username or anonymous ID.';
+            document.getElementById('loginMessage').style.color = '#ff6347';
+        }
+    }
+
+    // Mock function for viewing audit log (Admin)
+    function viewAuditLog() {
+        const logArea = document.getElementById('auditLogArea');
+        logArea.style.display = 'block';
+        logArea.innerHTML = `
+        <span style="color: yellow;">[2025-11-29 18:30:15]</span> **SUCCESS:** User 'Counsellor_Jane' logged in from IP 192.168.1.55.<br>
+        <span style="color: yellow;">[2025-11-29 18:35:40]</span> **INFO:** Data encryption service checked (Status: OK).<br>
+        <span style="color: yellow;">[2025-11-29 18:40:01]</span> **WARNING:** Anonymous Chat Queue spike detected (25 concurrent sessions).<br>
+        <span style="color: yellow;">[2025-11-29 18:45:00]</span> **ACTION:** Legal resource content updated by 'Legal_Alex'.<br>
+        <span style="color: yellow;">[2025-11-29 18:50:05]</span> **SUCCESS:** System health check complete.
+        `;
+    }
+</script>
+
+</head>
+<body>
+
+<button id="quickExit" onclick="quickExit()">
+    QUICK EXIT! ➡️ (Double-Click!)
+</button>
+
+<header>
+    Gender-responsive Mechanism to Combat Domestic Violence
+</header>
+
+<div class="container">
+
+    <div class="role-box" style="border: 2px solid #3a6a93;">
+        <div class="role-title">Victim / Survivor 💖 (UX Lead Focus)</div>
+        <p>Your safe, trauma-informed gateway to confidential help and resources.</p>
+        
+        <button onclick="togglePanel('victimPanel')">Secure Login</button>
+        <button style="background: #008080;" onclick="alert('Starting secure, encrypted chat session with Counsellor...');">Start Secure Chat 💬</button>
+
+        <div class="panel" id="victimPanel">
+            <h3>🔐 Secure Access:</h3>
+            <div style="margin-bottom: 15px;">
+                <label for="victimUsername">Username or Anonymous ID:</label>
+                <input type="text" id="victimUsername" placeholder="e.g., SafeUser or AnonymousID" style="width: 98%;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="victimPassword">Password:</label>
+                <input type="password" id="victimPassword" placeholder="Secure Password" style="width: 98%;">
+            </div>
+            <button style="margin-top: 5px;" onclick="attemptLogin()">Log In (Encrypted)</button>
+            <button style="margin-top: 5px; background: #555;">Register (First Time)</button>
+            <p id="loginMessage" style="margin-top: 15px; color: #4682b4; font-weight: bold;">[Mock Login Status]</p>
+            
+            <hr style="margin: 25px 0;">
+            <h3>📝 Safety Planning Checklist: (UX Feature)</h3>
+            <ul class="task-list">
+                <li><input type="checkbox" id="plan1"><label for="plan1">Identify safe contacts/locations</label></li>
+                <li><input type="checkbox" id="plan2"><label for="plan2">Pack essentials (ID, money, medication)</label></li>
+                <li><input type="checkbox" id="plan3"><label for="plan3">Secure Digital Evidence Log</label></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="role-box" style="border: 2px solid #8a2be2;">
+        <div class="role-title">Admin 🔒 (Back-End/Security Lead Focus)</div>
+        <p>Critical security management, data privacy checks, and system integrity oversight.</p>
+        <button onclick="togglePanel('adminPanel')">Access User Management</button>
+        <button style="background: #ff8c00;" onclick="viewAuditLog()">View Security Audit Log 🔎</button>
+
+        <div class="panel" id="adminPanel">
+            <h3>System Security & Auditing:</h3>
+            <ul>
+                <li>Manage Counsellor/Legal Advisor accounts & roles</li>
+                <li>**Ensure Data Encryption Status: ACTIVE**</li>
+                <li>Verify external service integrity (e.g., API health)</li>
+            </ul>
+            
+            <div id="auditLogArea" class="security-log" style="display:none;">
+                </div>
+        </div>
+    </div>
+
+    <div class="role-box">
+        <div class="role-title">Counsellor 🤝</div>
+        <p>Secure portal to manage caseloads and provide professional psycho-social support.</p>
+        <button onclick="togglePanel('counsellorPanel')">Access Caseload Dashboard</button>
+        <button style="background: #28a745;">Refer to Legal Advisor ➡️</button>
+
+        <div class="panel" id="counsellorPanel">
+            <h3>Client Case Workflow:</h3>
+            <ul class="task-list">
+                <li><input type="checkbox" id="ctask1"><label for="ctask1">Complete Intake Form (Security Protocol)</label></li>
+                <li><input type="checkbox" id="ctask2"><label for="ctask2">Conduct Risk Assessment Check</label></li>
+                <li><input type="checkbox" id="ctask3"><label for="ctask3">Follow-up with Legal Advisor on Case 001</label></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="role-box">
+        <div class="role-title">Legal Advisor 📜</div>
+        <p>Provide legal guidance, manage resource updates, and assist with complex case filing.</p>
+        <button onclick="togglePanel('legalPanel')">Update Legal Resources</button>
+        <button style="background: #00bcd4;">Draft Protection Order Form</button>
+
+        <div class="panel" id="legalPanel">
+            <h3>Resource Management:</h3>
+            <ul class="task-list">
+                <li><input type="checkbox" id="ltask1"><label for="ltask1">Verify current version of Protection Order form</label></li>
+                <li><input type="checkbox" id="ltask2"><label for="ltask2">Publish new FAQ on custody proceedings</label></li>
+                <li><input type="checkbox" id="ltask3"><label for="ltask3">Review client request from Counsellor 005</label></li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
